@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Accueil - Study Place ISET Rades</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <span class="app-kicker">ISET Rades</span>
+                <h1>Study Place</h1>
+            </div>
+            <h:form styleClass="logout-form">
+                <h:commandButton value="Deconnexion" action="#{authentificationMB.deconnecter}" styleClass="nav-logout"/>
+            </h:form>
+        </header>
+
+        <section class="simple-home">
+            <h2>Bienvenue #{authentificationMB.nomUtilisateur}</h2>
+            <p>Choisissez une rubrique.</p>
+        </section>
+
+        <section class="cards">
+            <h:link styleClass="module-card simple-card" outcome="/salles">
+                <span class="card-icon">S</span>
+                <strong>Salles</strong>
+            </h:link>
+
+            <h:link styleClass="module-card simple-card" outcome="/places">
+                <span class="card-icon">P</span>
+                <strong>Places</strong>
+            </h:link>
+
+            <h:link styleClass="module-card simple-card" outcome="/reservations">
+                <span class="card-icon">R</span>
+                <strong>Reservations</strong>
+            </h:link>
+        </section>
+    </div>
+</h:body>
+</html>

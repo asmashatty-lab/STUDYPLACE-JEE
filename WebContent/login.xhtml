@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Connexion - Study Place ISET Rades</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body styleClass="login-body">
+    <div class="login-page">
+        <section class="login-info">
+            <span class="app-kicker">ISET Rades</span>
+            <h1> Welcome to Study Place!</h1>
+            <p>
+                Espace de gestion des salles et des reservations.
+            </p>
+        </section>
+
+        <section class="login-card">
+            <h2>Connexion</h2>
+            <h:form id="loginForm">
+                <h:outputText value="#{authentificationMB.message}" styleClass="message error-message"/>
+
+                <label for="loginForm:login">Login</label>
+                <h:inputText id="login" value="#{authentificationMB.login}" required="true"
+                             requiredMessage="Login obligatoire"/>
+                <h:message for="login" styleClass="erreur"/>
+
+                <label for="loginForm:motDePasse">Mot de passe</label>
+                <h:inputSecret id="motDePasse" value="#{authentificationMB.motDePasse}" required="true"
+                               requiredMessage="Mot de passe obligatoire"/>
+                <h:message for="motDePasse" styleClass="erreur"/>
+
+                <h:commandButton value="Se connecter" action="#{authentificationMB.connecter}"/>
+            </h:form>
+        </section>
+    </div>
+</h:body>
+</html>

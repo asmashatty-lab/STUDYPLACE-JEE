@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Gestion des places</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <div class="page">
+        <h1>Gestion des places</h1>
+        <div class="page-nav">
+            <h:link outcome="/accueil" value="Accueil"/>
+            <h:link outcome="/salles" value="Salles"/>
+            <h:link outcome="/reservations" value="Reservations"/>
+            <h:form styleClass="logout-form">
+                <h:commandButton value="Deconnexion" action="#{authentificationMB.deconnecter}" styleClass="nav-logout"/>
+            </h:form>
+        </div>
+
+        <h:outputText value="#{placeMB.message}" styleClass="message"/>
+
+        <h:form id="placeForm">
+            <h2>Formulaire place</h2>
+            <h:panelGrid styleClass="form-grid" columns="3" cellpadding="5">
+                <h:outputLabel value="Numero" for="numero"/>
+                <h:inputText id="numero" value="#{placeMB.place.numero}" required="true"/>
+                <h:message for="numero" styleClass="erreur"/>
+
+                <h:outputLabel value="Salle" for="salle"/>
+                <h:selectOneMenu id="salle" value="#{placeMB.place.salleId}" required="true">
+                    <f:selectItem itemLabel="-- Choisir --" itemValue="0"/>
+                    <f:selectItems value="#{placeMB.salles}" var="s" itemLabel="#{s.nom}" itemValue="#{s.id}"/>
+                </h:selectOneMenu>
+                <h:message for="salle" styleClass="erreur"/>
+
+                <h:outputLabel value="Statut" for="statut"/>
+                <h:selectOneMenu id="statut" value="#{placeMB.place.statut}">
+                    <f:selectItems value="#{placeMB.statuts}"/>
+                </h:selectOneMenu>
+                <h:message for="statut" styleClass="erreur"/>
+
+                <h:outputLabel value="Equipements" for="equipements"/>
+                <h:inputText id="equipements" value="#{placeMB.place.equipements}"/>
+                <h:message for="equipements" styleClass="erreur"/>
+            </h:panelGrid>
+
+            <p>
+                <h:commandButton value="Ajouter" action="#{placeMB.ajouter}"/>
+                <h:commandButton value="Modifier" action="#{placeMB.modifier}"/>
+                <h:commandButton value="Nouveau" action="#{placeMB.nouveau}" immediate="true"/>
+            </p>
+        </h:form>
+
+        <h2>Liste des places</h2>
+        <h:form id="placeTableForm">
+            <h:dataTable styleClass="data-table" value="#{placeMB.places}" var="item" border="1" rules="all" cellpadding="6">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    <h:outputText value="#{item.id}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Numero</f:facet>
+                    <h:outputText value="#{item.numero}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Salle</f:facet>
+                    <h:outputText value="#{item.salleNom}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Statut</f:facet>
+                    <h:outputText value="#{item.statut}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Equipements</f:facet>
+                    <h:outputText value="#{item.equipements}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Action</f:facet>
+                    <h:commandButton value="Select" action="#{placeMB.select}" immediate="true">
+                        <f:setPropertyActionListener value="#{item}" target="#{placeMB.place}"/>
+                    </h:commandButton>
+                    <h:commandButton value="Supprimer" action="#{placeMB.delete}" immediate="true">
+                        <f:setPropertyActionListener value="#{item}" target="#{placeMB.place}"/>
+                    </h:commandButton>
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </div>
+</h:body>
+</html>

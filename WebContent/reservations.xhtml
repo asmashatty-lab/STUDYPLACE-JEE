@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Gestion des reservations</title>
+    <h:outputStylesheet library="css" name="style.css"/>
+</h:head>
+<h:body>
+    <div class="page">
+        <h1>Gestion des reservations</h1>
+        <div class="page-nav">
+            <h:link outcome="/accueil" value="Accueil"/>
+            <h:link outcome="/salles" value="Salles"/>
+            <h:link outcome="/places" value="Places"/>
+            <h:form styleClass="logout-form">
+                <h:commandButton value="Deconnexion" action="#{authentificationMB.deconnecter}" styleClass="nav-logout"/>
+            </h:form>
+        </div>
+
+        <h:outputText value="#{reservationMB.message}" styleClass="message"/>
+
+        <h:form id="reservationForm">
+            <h2>Formulaire reservation</h2>
+            <h:panelGrid styleClass="form-grid" columns="3" cellpadding="5">
+                <h:outputLabel value="ID Etudiant" for="etudiant"/>
+                <h:inputText id="etudiant" value="#{reservationMB.reservation.etudiantId}" required="true"/>
+                <h:message for="etudiant" styleClass="erreur"/>
+
+                <h:outputLabel value="Place" for="place"/>
+                <h:selectOneMenu id="place" value="#{reservationMB.reservation.placeId}" required="true">
+                    <f:selectItem itemLabel="-- Choisir --" itemValue="0"/>
+                    <f:selectItems value="#{reservationMB.places}" var="p"
+                                   itemLabel="#{p.numero} - #{p.salleNom}" itemValue="#{p.id}"/>
+                </h:selectOneMenu>
+                <h:message for="place" styleClass="erreur"/>
+
+                <h:outputLabel value="Date debut" for="debut"/>
+                <h:inputText id="debut" value="#{reservationMB.reservation.dateDebut}" required="true"
+                             converterMessage="Format attendu : 21-05-2026 09:00">
+                    <f:convertDateTime pattern="dd-MM-yyyy HH:mm" timeZone="Africa/Tunis"/>
+                </h:inputText>
+                <h:message for="debut" styleClass="erreur"/>
+
+                <h:outputLabel value="Date fin" for="fin"/>
+                <h:inputText id="fin" value="#{reservationMB.reservation.dateFin}" required="true"
+                             converterMessage="Format attendu : 21-05-2026 12:00">
+                    <f:convertDateTime pattern="dd-MM-yyyy HH:mm" timeZone="Africa/Tunis"/>
+                </h:inputText>
+                <h:message for="fin" styleClass="erreur"/>
+
+                <h:outputLabel value="Statut" for="statut"/>
+                <h:selectOneMenu id="statut" value="#{reservationMB.reservation.statut}">
+                    <f:selectItems value="#{reservationMB.statuts}"/>
+                </h:selectOneMenu>
+                <h:message for="statut" styleClass="erreur"/>
+            </h:panelGrid>
+
+            <p>
+                <h:commandButton value="Ajouter" action="#{reservationMB.ajouter}"/>
+                <h:commandButton value="Modifier" action="#{reservationMB.modifier}"/>
+                <h:commandButton value="Nouveau" action="#{reservationMB.nouveau}" immediate="true"/>
+            </p>
+
+            <p class="help">Format date : 21-05-2026 09:00</p>
+        </h:form>
+
+        <h2>Liste des reservations</h2>
+        <h:form id="reservationTableForm">
+            <h:dataTable styleClass="data-table" value="#{reservationMB.reservations}" var="item" border="1" rules="all" cellpadding="6">
+                <h:column>
+                    <f:facet name="header">ID</f:facet>
+                    <h:outputText value="#{item.id}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Etudiant</f:facet>
+                    <h:outputText value="#{item.etudiantId}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Place</f:facet>
+                    <h:outputText value="#{item.placeNumero}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Salle</f:facet>
+                    <h:outputText value="#{item.salleNom}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Date debut</f:facet>
+                    <h:outputText value="#{item.dateDebut}">
+                        <f:convertDateTime pattern="dd-MM-yyyy HH:mm" timeZone="Africa/Tunis"/>
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Date fin</f:facet>
+                    <h:outputText value="#{item.dateFin}">
+                        <f:convertDateTime pattern="dd-MM-yyyy HH:mm" timeZone="Africa/Tunis"/>
+                    </h:outputText>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Statut</f:facet>
+                    <h:outputText value="#{item.statut}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Action</f:facet>
+                    <h:commandButton value="Select" action="#{reservationMB.select}" immediate="true">
+                        <f:setPropertyActionListener value="#{item}" target="#{reservationMB.reservation}"/>
+                    </h:commandButton>
+                    <h:commandButton value="Supprimer" action="#{reservationMB.delete}" immediate="true">
+                        <f:setPropertyActionListener value="#{item}" target="#{reservationMB.reservation}"/>
+                    </h:commandButton>
+                </h:column>
+            </h:dataTable>
+        </h:form>
+    </div>
+</h:body>
+</html>
